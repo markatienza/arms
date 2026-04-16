@@ -1,0 +1,272 @@
+body {
+    margin: 0;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+nav {
+    background-color: #ffffff;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 0 3px 1px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1000; /* Sinisigurado na nasa itaas ang nav */
+}
+
+.university-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.university-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.university-title {
+    margin: 0;
+    color: #2c396e;
+    font-size: 25px;
+}
+
+.university-titlebelow {
+    margin: 0;
+    color: #2c396e;
+    font-size: 15px;
+}
+
+/* Links Container */
+.links-container {
+    display: flex;
+    align-items: center; 
+    gap: 15px;
+}
+
+.link {
+    color: #2c396e;
+    text-decoration: none;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    padding: 8px 0;
+}
+
+.link:hover {
+    color: crimson;
+}
+
+.btn-link {
+    background-color: #2c396e;
+    padding: 10px 25px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.btn-link:hover {
+    background-color: crimson;
+    color: white;
+}
+
+/* Hamburger menu */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: #2c396e;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+/* Main container */
+.main-container {
+    position: relative;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(44, 57, 110, 0.55);
+    z-index: 1;
+}
+
+/* Cards */
+.cards {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    width: 320px;
+    min-height: 230px;
+    border-radius: 30px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    color: #2c396e;
+    margin-bottom: 20px;
+}
+
+/* --- GUEST CARD STYLES --- */
+#guest-card-container {
+    width: 320px;
+    animation: slideUp 0.4s ease-out;
+}
+
+#guest-auth-btn {
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#guest-auth-btn:hover {
+    background-color: #27ae60 !important; 
+    transform: scale(1.02);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- PILLS FOR LISTS --- */
+.pill {
+    background: #e0e0e0;
+    padding: 8px 15px;
+    margin: 5px 0;
+    border-radius: 20px;
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+}
+
+#occupied-list .pill {
+    border-left-color: crimson;
+    background: #fff5f5;
+    color: crimson;
+}
+
+#vacant-list .pill {
+    border-left-color: #27ae60;
+    background: #f5fff8;
+    color: #27ae60;
+}
+
+.status {
+    display: inline-block;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.status.vacant {
+    background: #2c396e;
+    color: white;
+}
+
+.status.occupied {
+    background: crimson;
+    color: white;
+}
+
+.card p {
+    color: #2c396e;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* --- RESPONSIVE / MOBILE FIXES --- */
+
+@media (max-width: 1024px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .links-container {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Lalabas sa ilalim ng nav */
+        right: 0;
+        background-color: #ffffff;
+        width: 200px;
+        border-bottom-left-radius: 20px;
+        padding: 20px;
+        box-shadow: -5px 10px 15px rgba(0,0,0,0.1);
+        z-index: 1000;
+        gap: 20px;
+    }
+
+    .links-container.active {
+        display: flex;
+    }
+
+    .btn-link {
+        width: 80%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .university-title {
+        font-size: 18px;
+    }
+    
+    .university-titlebelow {
+        font-size: 12px;
+    }
+
+    .cards {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    #guest-card-container {
+        width: 100%;
+        max-width: 320px;
+    }
+}
